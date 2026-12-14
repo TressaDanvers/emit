@@ -1,0 +1,58 @@
+7F 45 4C 46 02 01 01 00 00
+80 FB 01 # cmpi bl 01
+74 45    # je :53
+EB 7E    # jmp :8E
+02 00 3E 00 01 00 00 00
+28 00 40 00 00 00 00 00
+38 00 00 00 00 00 00 00
+6A 01 5B # push 01 ; pop rbx
+48 89 E6 # mov rsi rsp
+6A 01 5A # push 01 ; pop rdx
+EB 3D    # jmp :70
+00
+40 00 38 00
+01 00 00 00 05 00 00 00
+00 00 00 00 00 00 00 00
+00 00 40 00 00 00 00 00
+6A 02 5F # push 02 ; pop rdi
+6A 3C 58 # push 3C ; pop rax
+0F 05    # sys
+BA 00 00 00 00 00 00 00
+BA 00 00 00 00 00 00 00
+00 10 00 00 00 00 00 00
+31 C0    # xor eax eax
+31 FF    # xor edi edi
+0F 05    # sys
+85 C0    # test eax eax
+78 D6    # js :50
+74 8D    # je :09
+8A 06    # load al &rsi
+0C 20    # or al 20
+2C 30    # sub al 30
+3C 09    # cmpi al 09
+76 08    # jbe :8E
+2C 31    # sub al 31
+3C 05    # cmpi al 05
+77 1B    # ja :A7
+04 0A    # add al 0A
+C1 E3 04 # shl ebx 04
+09 C3    # or ebx eax
+84 FF    # test bh bh
+74 D9    # je :70
+88 1E    # storeb &rsi bl
+FF C7    # inc edi
+89 F8    # mov eax edi
+89 FB    # mov ebx edi
+0F 05    # sys
+FF C8    # dec eax
+75 AB    # jne :50
+EB C9    # jmp :70
+3C C2    # cmpi al C2
+75 C5    # jne :70
+31 C0    # xor eax eax
+0F 05    # sys
+85 C0    # test eax eax
+7E BD    # jle :70
+80 3E 0A # cmp byte &rsi 0A
+75 F3    # jne :AB
+EB B6    # jmp :70
